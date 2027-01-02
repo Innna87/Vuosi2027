@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="fi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Minun vuosi 2027 – Tavoitesovellus</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        neonPink: '#ff4d94',
+                        neonTeal: '#2dd4bf',
+                        neonCyan: '#06b6d4',
+                        deepBg: '#090b14',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base Synthwave Dark Background with Radial Glows */
+        body {
+            background-color: #090b14;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(255, 77, 148, 0.22) 0%, transparent 42%),
+                radial-gradient(circle at 88% 18%, rgba(45, 212, 191, 0.18) 0%, transparent 44%),
+                radial-gradient(circle at 50% 85%, rgba(236, 72, 153, 0.14) 0%, transparent 48%),
+                radial-gradient(circle at 80% 90%, rgba(6, 182, 212, 0.14) 0%, transparent 40%);
+            background-attachment: fixed;
+            color: #f8fafc;
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Ambient Floating Glow Orbs */
+        .glow-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(90px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.45;
+        }
+        .glow-orb-pink {
+            width: 320px;
+            height: 320px;
+            background: #ec4899;
+            top: -80px;
+            left: -80px;
+        }
+        .glow-orb-teal {
+            width: 340px;
+            height: 340px;
+            background: #06b6d4;
+            bottom: 40px;
+            right: -100px;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.055), rgba(20, 24, 40, 0.72));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 22px;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card-interactive:hover {
+            border-color: rgba(45, 212, 191, 0.45);
+            box-shadow: 0 12px 32px -8px rgba(45, 212, 191, 0.22), 0 0 20px rgba(255, 77, 148, 0.12);
+            transform: translateY(-2px);
+        }
+        .glass-card-interactive:active {
+            transform: translateY(0) scale(0.985);
+        }
+
+        .glass-card-pink:hover {
+            border-color: rgba(255, 77, 148, 0.5);
+            box-shadow: 0 12px 32px -8px rgba(255, 77, 148, 0.25), 0 0 20px rgba(45, 212, 191, 0.12);
+        }
+
+        /* Gradient Text & Elements */
+        .neon-text-gradient {
+            background: linear-gradient(95deg, #ff4d94 0%, #f472b6 35%, #2dd4bf 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .neon-btn-gradient {
+            background: linear-gradient(135deg, #ec4899 0%, #06b6d4 100%);
+            box-shadow: 0 6px 20px -4px rgba(236, 72, 153, 0.45);
+            transition: all 0.2s ease;
+        }
+        .neon-btn-gradient:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 8px 24px -4px rgba(45, 212, 191, 0.5);
+        }
+        .neon-btn-gradient:active {
+            transform: scale(0.97);
+        }
+
+        .progress-gradient {
+            background: linear-gradient(90deg, #ff4d94 0%, #2dd4bf 100%);
+            box-shadow: 0 0 12px rgba(45, 212, 191, 0.45);
+        }
+
+        /* Custom Checkbox */
+        .custom-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            border-radius: 7px;
+            border: 2px solid rgba(255, 255, 255, 0.28);
+            background: rgba(9, 11, 20, 0.65);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        .custom-checkbox:checked {
+            background: linear-gradient(135deg, #ff4d94, #2dd4bf);
+            border-color: transparent;
+            box-shadow: 0 0 12px rgba(45, 212, 191, 0.45);
+        }
+        .custom-checkbox:checked::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 2px;
+            width: 6px;
+            height: 11px;
+            border: solid #090b14;
+            border-width: 0 2.5px 2.5px 0;
+            transform: rotate(45deg);
+        }
+
+        /* Hide scrollbars cleanly */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Smooth page fade transition */
+        .page-view {
+            animation: fadeSlide 0.26s ease-out;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Floating Bottom Navigation */
+        .floating-nav {
+            background: rgba(15, 19, 34, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.75), 0 0 24px rgba(236, 72, 153, 0.12);
+        }
+        .nav-btn.active {
+            background: linear-gradient(135deg, rgba(255, 77, 148, 0.22), rgba(45, 212, 191, 0.22));
+            border: 1px solid rgba(45, 212, 191, 0.4);
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(45, 212, 191, 0.2);
+        }
+
+        /* Input Styling */
+        .glass-input {
+            background: rgba(9, 11, 20, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            color: #f8fafc;
+            border-radius: 14px;
+            transition: all 0.2s ease;
+        }
+        .glass-input:focus {
+            outline: none;
+            border-color: #2dd4bf;
+            box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-[#ff4d94]/40 selection:text-white">
+
+    <!-- Ambient Glow Orbs -->
+    <div class="glow-orb glow-orb-pink"></div>
+    <div class="glow-orb glow-orb-teal"></div>
+
+    <!-- Top Glass Header -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-[#090b14]/75 border-b border-white/10 px-4 py-3">
+        <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+            <button onclick="navigateTo(0)" class="flex items-center gap-2.5 text-left group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff4d94] to-[#2dd4bf] flex items-center justify-center shadow-lg shadow-[#ff4d94]/30 group-hover:scale-105 transition">
+                    <span class="font-extrabold text-[#090b14] text-xs tracking-tighter">2027</span>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight leading-none neon-text-gradient">Minun vuosi 2027</h1>
+                    <p id="header-subtitle" class="text-[11px] text-slate-400 mt-0.5">Yhteenveto</p>
+                </div>
+            </button>
+            <div class="flex items-center gap-2">
+                <span id="today-badge" class="text-[11px] font-semibold px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#2dd4bf]">Maanantai</span>
+                <span id="save-toast" class="hidden text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#2dd4bf]/20 border border-[#2dd4bf]/40 text-[#2dd4bf]">Tallennettu</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Swipeable Container -->
+    <main id="swipe-area" class="relative z-10 flex-1 w-full max-w-3xl mx-auto px-4 pt-5 pb-32 select-none sm:select-auto">
+
+        <!-- VIEW 0: YHTEENVETO (ETUSIVU) -->
+        <section id="view-0" class="page-view space-y-4">
+            <div class="space-y-1">
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight neon-text-gradient">Minun vuosi 2027</h2>
+                <p class="text-xs sm:text-sm text-slate-400">Klikkaa korttia tai swaippaa sivulle vaihtaaksesi näkymää.</p>
+            </div>
+
+            <!-- Compact Pill Banner for Yearly Goals -->
+            <button onclick="navigateTo(1)" class="w-full rounded-full px-4 py-2.5 glass-card glass-card-interactive flex items-center justify-between border border-[#2dd4bf]/35 bg-gradient-to-r from-[#ff4d94]/15 via-[#ec4899]/10 to-[#2dd4bf]/15">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-base">🎯</span>
+                    <span class="text-xs sm:text-sm font-semibold text-white truncate">
+                        Vuoden 2027 päätavoitteet · <span id="sum-yearly-count" class="text-[#2dd4bf]">0</span>/4 valmiina
+                    </span>
+                </div>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-[#2dd4bf] flex-shrink-0"></i>
+            </button>
+
+            <!-- 2-Column Summary Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+
+                <!-- Card 1: Liikunta -->
+                <div onclick="navigateTo(2)" class="glass-card glass-card-interactive glass-card-pink p-5 cursor-pointer flex flex-col justify-between min-h-[145px]">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-[#ff4d94]/20 border border-[#ff4d94]/35 flex items-center justify-center text-[#ff4d94]">
+                                <i data-lucide="activity" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Liikunta</span>
+                        </div>
+                        <span id="sum-workout-status" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/5 text-slate-300">Tänään</span>
+                    </div>
+                    <div class="my-3">
+                        <p id="sum-workout-today" class="text-base font-bold text-white line-clamp-1">Kevyt lenkki</p>
+                        <p class="text-xs text-slate-400 mt-1">Viikko yhteensä: <span id="sum-workout-km" class="text-[#ff4d94] font-semibold">0</span> km · <span id="sum-workout-min" class="text-[#2dd4bf] font-semibold">0</span> min</p>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                        <span>Avaa viikkosuunnitelma</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#ff4d94]"></i>
+                    </div>
+                </div>
+
+                <!-- Card 2: Mitat -->
+                <div onclick="navigateTo(3)" class="glass-card glass-card-interactive p-5 cursor-pointer flex flex-col justify-between min-h-[145px]">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-[#2dd4bf]/20 border border-[#2dd4bf]/35 flex items-center justify-center text-[#2dd4bf]">
+                                <i data-lucide="scale" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Mitat</span>
+                        </div>
+                        <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/5 text-slate-400">Muutos alkuun</span>
+                    </div>
+                    <div class="my-3">
+                        <p id="sum-weight-diff" class="text-3xl font-extrabold tracking-tight neon-text-gradient leading-none">0.0 kg</p>
+                        <p class="text-xs text-slate-400 mt-2">
+                            Nyt: <span id="sum-weight-latest" class="text-slate-300 font-medium">--</span> kg · <span id="sum-weight-start-note" class="text-slate-400">ei vielä merkintöjä</span>
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                        <span>Päivitä viikkopunnitus</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#2dd4bf]"></i>
+                    </div>
+                </div>
+
+                <!-- Card 3: Ruokalista -->
+                <div onclick="navigateTo(4)" class="glass-card glass-card-interactive glass-card-pink p-5 cursor-pointer flex flex-col justify-between min-h-[135px]">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-xl bg-[#ff4d94]/20 border border-[#ff4d94]/35 flex items-center justify-center text-[#ff4d94]">
+                            <i data-lucide="utensils" class="w-4 h-4"></i>
+                        </div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Päivän ruoka</span>
+                    </div>
+                    <p id="sum-meal-today" class="text-base font-bold text-white my-3 line-clamp-2">Lohikeitto & ruisleipä</p>
+                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                        <span>Katso koko viikon lista</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#ff4d94]"></i>
+                    </div>
+                </div>
+
+                <!-- Card 4: Lukupäiväkirja -->
+                <div onclick="navigateTo(5)" class="glass-card glass-card-interactive p-5 cursor-pointer flex flex-col justify-between min-h-[135px]">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-xl bg-[#2dd4bf]/20 border border-[#2dd4bf]/35 flex items-center justify-center text-[#2dd4bf]">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                        </div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Lukupäiväkirja</span>
+                    </div>
+                    <div class="flex items-center gap-5 my-3">
+                        <div>
+                            <p id="sum-books-audio" class="text-2xl font-extrabold text-[#ff4d94]">0</p>
+                            <p class="text-[11px] text-slate-400">Äänikirjaa</p>
+                        </div>
+                        <div class="h-8 w-px bg-white/10"></div>
+                        <div>
+                            <p id="sum-books-physical" class="text-2xl font-extrabold text-[#2dd4bf]">0</p>
+                            <p class="text-[11px] text-slate-400">Fyysistä</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                        <span>Lisää tai selaa kirjoja</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#2dd4bf]"></i>
+                    </div>
+                </div>
+
+                <!-- Card 5: Opiskelut -->
+                <div onclick="navigateTo(6)" class="glass-card glass-card-interactive glass-card-pink p-5 cursor-pointer sm:col-span-2">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-[#ff4d94]/20 border border-[#ff4d94]/35 flex items-center justify-center text-[#ff4d94]">
+                                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Opiskelujen kiireellisimmät</span>
+                        </div>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-[#ff4d94]"></i>
+                    </div>
+                    <ul id="sum-study-urgent" class="space-y-1.5 text-sm text-slate-200">
+                        <!-- JS populates -->
+                    </ul>
+                </div>
+
+                <!-- Card 6: 40 to 40 -->
+                <div onclick="navigateTo(7)" class="glass-card glass-card-interactive p-5 cursor-pointer sm:col-span-2">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#ff4d94]/25 to-[#2dd4bf]/25 border border-white/15 flex items-center justify-center text-[#2dd4bf]">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">40 to 40 -haaste</span>
+                        </div>
+                        <span class="text-sm font-extrabold neon-text-gradient"><span id="sum-forty-count">0</span> / 40 kokeiltu</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden mt-3">
+                        <div id="sum-forty-bar" class="h-full rounded-full progress-gradient transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Backup Card -->
+                <div class="glass-card p-5 sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-white/10">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="hard-drive-download" class="w-4 h-4 text-[#2dd4bf]"></i>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-200">Varmuuskopiointi</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1">Tallenna tai palauta kaikki vuoden merkinnät JSON-tiedostona.</p>
+                    </div>
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                        <button onclick="exportBackup()" class="neon-btn-gradient text-[#090b14] text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span>Vie varmuuskopio</span>
+                        </button>
+                        <button onclick="triggerImportBackup()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-xs font-semibold text-white flex items-center gap-1.5 transition">
+                            <i data-lucide="upload" class="w-3.5 h-3.5 text-[#2dd4bf]"></i>
+                            <span>Tuo varmuuskopio</span>
+                        </button>
+                        <input type="file" id="backup-file-input" accept=".json,application/json" class="hidden" onchange="importBackup(event)">
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- VIEW 1: VUODEN 2027 TAVOITTEET -->
+        <section id="view-1" data-page="yearly_goals" class="page-view hidden space-y-4">
+            <div class="glass-card p-5 flex items-center justify-between gap-3 border border-[#2dd4bf]/30">
+                <div>
+                    <h2 class="text-xl font-bold neon-text-gradient">Vuoden 2027 tavoitteet</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Neljä isoa päätavoitetta ja muistiinpanot välietapeille.</p>
+                </div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white/5 border border-white/10 text-center">
+                    <span id="yearly-page-count" class="text-xl font-extrabold neon-text-gradient">0</span>
+                    <span class="text-xs text-slate-400 font-semibold"> / 4</span>
+                </div>
+            </div>
+            <div id="yearly-goals-list" class="space-y-3.5"></div>
+        </section>
+
+        <!-- VIEW 2: LIIKUNTA -->
+        <section id="view-2" data-page="workouts" class="page-view hidden space-y-4">
+            <div class="glass-card p-5 flex flex-wrap items-center justify-between gap-3 border border-[#ff4d94]/30">
+                <div>
+                    <h2 class="text-xl font-bold neon-text-gradient">Viikon liikunta</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Kirjaa suunnitelma, kilometrit ja minuutit.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="px-3 py-1.5 rounded-xl bg-[#ff4d94]/15 border border-[#ff4d94]/30 text-center">
+                        <span id="workout-total-km" class="block text-base font-extrabold text-[#ff4d94]">0</span>
+                        <span class="text-[10px] text-slate-300 uppercase">km</span>
+                    </div>
+                    <div class="px-3 py-1.5 rounded-xl bg-[#2dd4bf]/15 border border-[#2dd4bf]/30 text-center">
+                        <span id="workout-total-min" class="block text-base font-extrabold text-[#2dd4bf]">0</span>
+                        <span class="text-[10px] text-slate-300 uppercase">min</span>
+                    </div>
+                </div>
+            </div>
+            <div id="workouts-list" class="space-y-3"></div>
+        </section>
+
+        <!-- VIEW 3: MITAT -->
+        <section id="view-3" data-page="measurements" class="page-view hidden space-y-4">
+            <div class="glass-card p-5 space-y-4 border border-[#2dd4bf]/30">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-xl font-bold neon-text-gradient">Mitat & paino</h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Päivitä kerran viikossa — muutos alkupainoon lasketaan heti.</p>
+                    </div>
+                    <span id="weight-diff-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#2dd4bf]/15 text-[#2dd4bf] border border-[#2dd4bf]/30">0.0 kg</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <input type="date" id="weight-date-input" class="glass-input px-3 py-2.5 text-sm">
+                    <input type="number" step="0.1" id="weight-val-input" placeholder="Paino (kg)" class="glass-input px-3 py-2.5 text-sm">
+                    <button onclick="addWeightEntry()" class="neon-btn-gradient text-[#090b14] font-bold text-sm px-4 py-2.5 rounded-xl">
+                        + Lisää kirjaus
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-card p-5 space-y-3">
+                <h3 class="text-sm font-semibold text-slate-200">Historia</h3>
+                <div id="weight-history-list" class="space-y-2"></div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: RUOKALISTA -->
+        <section id="view-4" data-page="meals" class="page-view hidden space-y-4">
+            <div class="glass-card p-5 border border-[#ff4d94]/30">
+                <h2 class="text-xl font-bold neon-text-gradient">Viikon ruokalista</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Päivän ruoka näkyy automaattisesti etusivulla.</p>
+            </div>
+            <div id="meals-list" class="space-y-3"></div>
+        </section>
+
+        <!-- VIEW 5: LUKUPÄIVÄKIRJA -->
+        <section id="view-5" data-page="books" class="page-view hidden space-y-4">
+            <div class="glass-card p-5 border border-[#2dd4bf]/30">
+                <h2 class="text-xl font-bold neon-text-gradient">Lukupäiväkirja</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Pidä kirjaa äänikirjoista ja fyysisistä kirjoista.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="glass-card p-5 flex flex-col items-center gap-3 text-center">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#ff4d94]">Äänikirjat</span>
+                    <p id="books-audio-count" class="text-4xl font-extrabold text-white">0</p>
+                    <div class="flex items-center gap-3">
+                        <button onclick="changeBookCount('audio', -1)" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-lg font-bold transition">−</button>
+                        <button onclick="changeBookCount('audio', 1)" class="w-10 h-10 rounded-xl neon-btn-gradient text-[#090b14] text-lg font-extrabold">+</button>
+                    </div>
+                </div>
+                <div class="glass-card p-5 flex flex-col items-center gap-3 text-center">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#2dd4bf]">Fyysiset kirjat</span>
+                    <p id="books-physical-count" class="text-4xl font-extrabold text-white">0</p>
+                    <div class="flex items-center gap-3">
+                        <button onclick="changeBookCount('physical', -1)" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-lg font-bold transition">−</button>
+                        <button onclick="changeBookCount('physical', 1)" class="w-10 h-10 rounded-xl neon-btn-gradient text-[#090b14] text-lg font-extrabold">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book Notes / Log -->
+            <div class="glass-card p-5 space-y-3">
+                <h3 class="text-sm font-semibold text-slate-200">Luetut & kuunnellut kirjat</h3>
+                <div class="space-y-2">
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="book-title-input" placeholder="Kirjan nimi ja kirjailija..." class="glass-input flex-1 px-3 py-2.5 text-sm">
+                        <select id="book-type-input" class="glass-input px-3 py-2.5 text-sm">
+                            <option value="audio">Äänikirja</option>
+                            <option value="physical">Fyysinen</option>
+                        </select>
+                        <button onclick="addBookLog()" class="neon-btn-gradient text-[#090b14] font-bold text-sm px-4 py-2.5 rounded-xl">+ Lisää</button>
+                    </div>
+                    <input type="text" id="book-note-input" placeholder="Lisätietoja / mihin lukuhaasteen kohtiin sopii..." class="glass-input w-full px-3 py-2 text-xs sm:text-sm">
+                </div>
+                <ul id="books-log-list" class="space-y-2.5 pt-1"></ul>
+            </div>
+        </section>
+
+        <!-- VIEW 6: OPISKELUT -->
+        <section id="view-6" data-page="study" class="page-view hidden space-y-4">
+            <div class="glass-card p-5 space-y-4 border border-[#ff4d94]/30">
+                <div>
+                    <h2 class="text-xl font-bold neon-text-gradient">Opiskelujen to do -lista</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Kiireellisimmät tehtävät nostetaan automaattisesti etusivulle.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="study-text-input" placeholder="Uusi opiskelutehtävä..." class="glass-input flex-1 px-3 py-2.5 text-sm">
+                    <select id="study-priority-input" class="glass-input px-3 py-2.5 text-sm">
+                        <option value="high">Kiireellinen</option>
+                        <option value="normal" selected>Normaali</option>
+                        <option value="low">Matala</option>
+                    </select>
+                    <button onclick="addStudyTask()" class="neon-btn-gradient text-[#090b14] font-bold text-sm px-4 py-2.5 rounded-xl">+ Lisää</button>
+                </div>
+            </div>
+
+            <div id="study-list" class="space-y-2.5"></div>
+        </section>
+
+        <!-- VIEW 7: 40 TO 40 -->
+        <section id="view-7" data-page="forty" class="page-view hidden space-y-4">
+            <div class="glass-card p-5 space-y-3 border border-[#2dd4bf]/30">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-xl font-bold neon-text-gradient">40 to 40 -haaste</h2>
+                        <p class="text-xs text-slate-400 mt-0.5">40 uutta asiaa ennen 40-vuotispäivää.</p>
+                    </div>
+                    <span class="text-lg font-extrabold neon-text-gradient"><span id="forty-count">0</span> / 40</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden">
+                    <div id="forty-progress-bar" class="h-full rounded-full progress-gradient transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div id="forty-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </section>
+
+    </main>
+
+    <!-- Floating Glass Bottom Navigation -->
+    <div class="fixed bottom-4 left-0 right-0 z-40 px-3 pointer-events-none">
+        <nav class="floating-nav max-w-3xl mx-auto rounded-2xl p-1.5 pointer-events-auto">
+            <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                <button onclick="navigateTo(0)" data-nav="0" class="nav-btn active flex-1 min-w-[60px] flex flex-col items-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-semibold text-slate-400 hover:text-white transition">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                    <span>Alku</span>
+                </button>
+                <button onclick="navigateTo(1)" data-nav="1" class="nav-btn flex-1 min-w-[60px] flex flex-col items-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-semibold text-slate-400 hover:text-white transition">
+                    <i data-lucide="target" class="w-4 h-4"></i>
+                    <span>Vuosi</span>
+                </button>
+                <button onclick="navigateTo(2)" data-nav="2" class="nav-btn flex-1 min-w-[60px] flex flex-col items-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-semibold text-slate-400 hover:text-white transition">
+                    <i data-lucide="activity" class="w-4 h-4"></i>
+                    <span>Liikunta</span>
+                </button>
+                <button onclick="navigateTo(3)" data-nav="3" class="nav-btn flex-1 min-w-[60px] flex flex-col items-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-semibold text-slate-400 hover:text-white transition">
+                    <i data-lucide="scale" class="w-4 h-4"></i>
+                    <span>Mitat</span>
+                </button>
+                <button onclick="navigateTo(4)" data-nav="4" class="nav-btn flex-1 min-w-[60px] flex flex-col items-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-semibold text-slate-400 hover:text-white transition">
+                    <i data-lucide="utensils" class="w-4 h-4"></i>
+                    <span>Ruoka</span>
+                </button>
+                <button onclick="navigateTo(5)" data-nav="5" class="nav-btn flex-1 min-w-[60px] flex flex-col items-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-semibold text-slate-400 hover:text-white transition">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span>Kirjat</span>
+                </button>
+                <button onclick="navigateTo(6)" data-nav="6" class="nav-btn flex-1 min-w-[60px] flex flex-col items-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-semibold text-slate-400 hover:text-white transition">
+                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                    <span>Opiskelu</span>
+                </button>
+                <button onclick="navigateTo(7)" data-nav="7" class="nav-btn flex-1 min-w-[60px] flex flex-col items-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-semibold text-slate-400 hover:text-white transition">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>40to40</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'minun_vuosi_2027_v3';
+        const PAGE_TITLES = [
+            'Yhteenveto',
+            'Vuoden 2027 tavoitteet',
+            'Viikon liikunta',
+            'Mitat & paino',
+            'Viikon ruokalista',
+            'Lukupäiväkirja',
+            'Opiskelut',
+            '40 to 40 -haaste'
+        ];
+        const DAYS = ['Maanantai', 'Tiistai', 'Keskiviikko', 'Torstai', 'Perjantai', 'Lauantai', 'Sunnuntai'];
+        const TODAY_IDX = (new Date().getDay() + 6) % 7;
+        let currentPage = 0;
+
+        const DEFAULT_FORTY_ITEMS = [
+            'Käy yksin leffassa',
+            'Juokse yhtäjaksoisesti 5km',
+            'Tanssi keikalla sydämesi kyllyydestä',
+            'Kokeile avantouintia',
+            'Opettele leipomaan hapanjuurella',
+            'Lue kirja englanniksi',
+            'Someton viikonloppu',
+            'Järjestä 3 ruokalajin illallinen',
+            'Hanki riippumatto',
+            'Järjestä Mikolle treffit',
+            'Käy kasvohoidossa',
+            'Käy päiväretkellä toisessa kaupungissa',
+            'Harjoittele tekemään joku bravuurikasvisruoka',
+            'Kiitollisuuslistan kirjoittaminen',
+            'Hae ainakin 5 IT-alan työpaikkaa',
+            'Tee digikasvatusmateriaalit töihin',
+            'Harjoittele Sufflea',
+            'Hanki 500€ myymällä tavaraa kotoa',
+            'Lanseeraa ITmuija -blogi',
+            'Näe revontulet',
+            'Osallistu juoksutapahtumaan',
+            'Luovuta verta',
+            'Tienaa 100 opintopistettä',
+            'Käy hieronnassa',
+            'Opettele 5 uutta grillireseptiä',
+            'Valvo aamuun asti ihan vain jutellen',
+            '1000 euroa bitcoinin saldoksi',
+            'Yövy järvisydämessä',
+            'Käy risteilyllä',
+            'Opettele puhumaan englantia',
+            'Hanki ukulele',
+            'Katso elokuva, joka saa sinut itkemään',
+            'Pysähdy katsomaan auringonlaskua',
+            'Pysähdy katsomaan auringonnousua',
+            'Juhli 40v -synttärit kaikkien läheisten kanssa',
+            'Kirjoita kirje tulevalle 40-vuotiaalle itsellesi',
+            'Kokeile uutta luovaa kurssia (esim. keramiikkaa tai valokuvausta)',
+            'Tee täysin spontaani yöpymisretki lähelle',
+            'Pidä täydellinen digi- ja suoratoistovapaa ilta',
+            'Opettele 3 uutta kahvi- tai teejuomaa kotona'
+        ];
+
+        function getDefaultData() {
+            return {
+                yearlyGoals: [
+                    { id: 1, title: 'Hanki yksi uusi ystävä ja syvennä olemassa olevia ystävyyssuhteita', done: false, note: '' },
+                    { id: 2, title: 'Löydä palkallinen gradu-paikka', done: false, note: '' },
+                    { id: 3, title: 'Juokse 10 km', done: false, note: 'Tavoite: syksyyn mennessä!' },
+                    { id: 4, title: 'Reissu ulkomaille', done: false, note: '' }
+                ],
+                workouts: [
+                    { day: 'Maanantai', plan: 'Kevyt hölkkä', done: true, km: 4.5, min: 32 },
+                    { day: 'Tiistai', plan: 'Lihaskunto & venyttely', done: false, km: 0, min: 45 },
+                    { day: 'Keskiviikko', plan: 'Kävelylenkki', done: false, km: 5, min: 50 },
+                    { day: 'Torstai', plan: 'Lepopäivä', done: false, km: 0, min: 0 },
+                    { day: 'Perjantai', plan: 'Intervallitreeni', done: false, km: 3.5, min: 28 },
+                    { day: 'Lauantai', plan: 'Pitkä kävely / vaellus', done: false, km: 8, min: 90 },
+                    { day: 'Sunnuntai', plan: 'Jooga & palautuminen', done: false, km: 0, min: 30 }
+                ],
+                weights: [
+                    { date: '2026-12-01', weight: 72.4 },
+                    { date: '2026-12-15', weight: 71.8 },
+                    { date: '2026-12-29', weight: 71.2 }
+                ],
+                meals: [
+                    { day: 'Maanantai', meal: 'Lohikeitto & ruisleipä' },
+                    { day: 'Tiistai', meal: 'Kanapasta & salaatti' },
+                    { day: 'Keskiviikko', meal: 'Kasvissosekeitto & raejuusto' },
+                    { day: 'Torstai', meal: 'Tortillat paputäytteellä' },
+                    { day: 'Perjantai', meal: 'Kotitekoinen pizza' },
+                    { day: 'Lauantai', meal: 'Uunilohi & perunamuusi' },
+                    { day: 'Sunnuntai', meal: 'Riisipuuro / tähteiden tuunaus' }
+                ],
+                books: {
+                    audio: 3,
+                    physical: 2,
+                    log: [
+                        { title: 'Atomic Habits – James Clear', type: 'audio', note: '' },
+                        { title: 'Ihmiskunnan historia', type: 'physical', note: '' }
+                    ]
+                },
+                studies: [
+                    { id: 1, text: 'Python kurssi', priority: 'high', done: false },
+                    { id: 2, text: 'Kartoita palkalliset gradu-paikat', priority: 'high', done: false },
+                    { id: 3, text: 'Lue metodologialuvun artikkelit', priority: 'normal', done: false },
+                    { id: 4, text: 'Järjestä Zotero-viitteet', priority: 'low', done: true }
+                ],
+                forty: DEFAULT_FORTY_ITEMS.map(text => ({ text, done: false }))
+            };
+        }
+
+        let appData = loadData();
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    const def = getDefaultData();
+                    const mergedBooks = {
+                        ...def.books,
+                        ...(parsed.books || {}),
+                        log: Array.isArray(parsed.books?.log)
+                            ? parsed.books.log.map(b => ({ note: '', ...b }))
+                            : def.books.log
+                    };
+                    return { ...def, ...parsed, books: mergedBooks };
+                }
+            } catch (e) {
+                console.warn('localStorage load error:', e);
+            }
+            return getDefaultData();
+        }
+
+        let toastTimer = null;
+        function saveData(showToast = true) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (e) {
+                console.warn('localStorage save error:', e);
+            }
+            updateSummary();
+            if (showToast) {
+                const toast = document.getElementById('save-toast');
+                if (toast) {
+                    toast.classList.remove('hidden');
+                    clearTimeout(toastTimer);
+                    toastTimer = setTimeout(() => toast.classList.add('hidden'), 1500);
+                }
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // Backup Export / Import
+        function exportBackup() {
+            const payload = {
+                app: 'Minun vuosi 2027',
+                version: 3,
+                exportedAt: new Date().toISOString(),
+                data: appData
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const stamp = new Date().toISOString().split('T')[0];
+            a.href = url;
+            a.download = `minun-vuosi-2027-varmuuskopio-${stamp}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function triggerImportBackup() {
+            document.getElementById('backup-file-input').click();
+        }
+
+        function importBackup(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(reader.result);
+                    const incoming = parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+                    const def = getDefaultData();
+                    const mergedBooks = {
+                        ...def.books,
+                        ...(incoming.books || {}),
+                        log: Array.isArray(incoming.books?.log)
+                            ? incoming.books.log.map(b => ({ note: '', ...b }))
+                            : def.books.log
+                    };
+                    appData = { ...def, ...incoming, books: mergedBooks };
+                    saveData(true);
+                    renderAll();
+                    alert('Varmuuskopio tuotu onnistuneesti!');
+                } catch (err) {
+                    alert('Varmuuskopion lukeminen epäonnistui. Tarkista JSON-tiedosto.');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // Navigation & Swipe
+        function navigateTo(index) {
+            if (index < 0 || index >= PAGE_TITLES.length) return;
+            currentPage = index;
+
+            document.querySelectorAll('.page-view').forEach((sec, i) => {
+                sec.classList.toggle('hidden', i !== index);
+            });
+
+            document.getElementById('header-subtitle').textContent = PAGE_TITLES[index];
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const navIdx = Number(btn.dataset.nav);
+                const isActive = navIdx === index;
+                btn.classList.toggle('active', isActive);
+                if (isActive) {
+                    btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        (function initSwipe() {
+            const area = document.getElementById('swipe-area');
+            let startX = 0;
+            let startY = 0;
+            let isDown = false;
+
+            function handleStart(x, y, target) {
+                if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(target.tagName)) return false;
+                startX = x;
+                startY = y;
+                return true;
+            }
+
+            function handleEnd(endX, endY) {
+                const dx = endX - startX;
+                const dy = endY - startY;
+                if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                    if (dx < 0 && currentPage < PAGE_TITLES.length - 1) {
+                        navigateTo(currentPage + 1);
+                    } else if (dx > 0 && currentPage > 0) {
+                        navigateTo(currentPage - 1);
+                    }
+                }
+            }
+
+            area.addEventListener('touchstart', e => {
+                const t = e.changedTouches[0];
+                isDown = handleStart(t.clientX, t.clientY, e.target);
+            }, { passive: true });
+
+            area.addEventListener('touchend', e => {
+                if (!isDown) return;
+                const t = e.changedTouches[0];
+                handleEnd(t.clientX, t.clientY);
+                isDown = false;
+            }, { passive: true });
+
+            area.addEventListener('mousedown', e => {
+                isDown = handleStart(e.clientX, e.clientY, e.target);
+            });
+            area.addEventListener('mouseup', e => {
+                if (!isDown) return;
+                handleEnd(e.clientX, e.clientY);
+                isDown = false;
+            });
+        })();
+
+        // Summary
+        function updateSummary() {
+            const yearlyDone = (appData.yearlyGoals || []).filter(g => g.done).length;
+            document.getElementById('sum-yearly-count').textContent = yearlyDone;
+            document.getElementById('yearly-page-count').textContent = yearlyDone;
+
+            const todayW = appData.workouts[TODAY_IDX] || appData.workouts[0];
+            document.getElementById('sum-workout-today').textContent = todayW.plan || 'Lepopäivä';
+            const statusEl = document.getElementById('sum-workout-status');
+            statusEl.textContent = todayW.done ? 'Tehty ✓' : DAYS[TODAY_IDX];
+            statusEl.className = todayW.done
+                ? 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#2dd4bf]/20 text-[#2dd4bf]'
+                : 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/5 text-slate-300';
+
+            const totalKm = appData.workouts.reduce((sum, w) => sum + (parseFloat(w.km) || 0), 0);
+            const totalMin = appData.workouts.reduce((sum, w) => sum + (parseInt(w.min, 10) || 0), 0);
+            document.getElementById('sum-workout-km').textContent = totalKm.toFixed(1).replace(/\.0$/, '');
+            document.getElementById('sum-workout-min').textContent = totalMin;
+            document.getElementById('workout-total-km').textContent = totalKm.toFixed(1).replace(/\.0$/, '');
+            document.getElementById('workout-total-min').textContent = totalMin;
+
+            const sortedWeights = [...appData.weights].sort((a, b) => a.date.localeCompare(b.date));
+            if (sortedWeights.length > 0) {
+                const first = sortedWeights[0].weight;
+                const latest = sortedWeights[sortedWeights.length - 1].weight;
+                const diff = latest - first;
+                const sign = diff > 0 ? '+' : '';
+                document.getElementById('sum-weight-latest').textContent = latest.toFixed(1);
+                document.getElementById('sum-weight-diff').textContent = `${sign}${diff.toFixed(1)} kg`;
+                document.getElementById('weight-diff-badge').textContent = `${sign}${diff.toFixed(1)} kg`;
+                document.getElementById('sum-weight-start-note').textContent = `alkupaino ${first.toFixed(1)} kg`;
+            } else {
+                document.getElementById('sum-weight-latest').textContent = '--';
+                document.getElementById('sum-weight-diff').textContent = '0.0 kg';
+                document.getElementById('weight-diff-badge').textContent = '0.0 kg';
+                document.getElementById('sum-weight-start-note').textContent = 'ei vielä merkintöjä';
+            }
+
+            const todayM = appData.meals[TODAY_IDX] || appData.meals[0];
+            document.getElementById('sum-meal-today').textContent = todayM.meal || 'Ei merkittyä ruokaa';
+
+            document.getElementById('sum-books-audio').textContent = appData.books.audio;
+            document.getElementById('sum-books-physical').textContent = appData.books.physical;
+            document.getElementById('books-audio-count').textContent = appData.books.audio;
+            document.getElementById('books-physical-count').textContent = appData.books.physical;
+
+            const urgent = appData.studies.filter(t => t.priority === 'high' && !t.done);
+            const urgentList = document.getElementById('sum-study-urgent');
+            if (urgent.length === 0) {
+                urgentList.innerHTML = '<li class="text-xs text-[#2dd4bf]">Ei kiireellisiä avoimia tehtäviä 🎉</li>';
+            } else {
+                urgentList.innerHTML = urgent.slice(0, 3).map(t =>
+                    `<li class="flex items-center gap-2 text-xs sm:text-sm">
+                        <span class="w-2 h-2 rounded-full bg-[#ff4d94] shadow-[0_0_8px_#ff4d94] flex-shrink-0"></span>
+                        <span class="truncate">${escapeHtml(t.text)}</span>
+                    </li>`
+                ).join('');
+            }
+
+            const doneForty = appData.forty.filter(f => f.done).length;
+            const pct = Math.min(100, Math.round((doneForty / 40) * 100));
+            document.getElementById('sum-forty-count').textContent = doneForty;
+            document.getElementById('forty-count').textContent = doneForty;
+            document.getElementById('sum-forty-bar').style.width = `${pct}%`;
+            document.getElementById('forty-progress-bar').style.width = `${pct}%`;
+        }
+
+        // Renderers
+        function renderYearlyGoals() {
+            const container = document.getElementById('yearly-goals-list');
+            container.innerHTML = appData.yearlyGoals.map((goal, idx) => `
+                <div class="glass-card p-5 space-y-3 transition-all ${goal.done ? 'border-[#2dd4bf]/60 bg-gradient-to-br from-[#ff4d94]/12 to-[#2dd4bf]/12 shadow-[0_0_24px_rgba(45,212,191,0.18)]' : ''}">
+                    <label class="flex items-start gap-3 cursor-pointer">
+                        <input type="checkbox" class="custom-checkbox mt-0.5" ${goal.done ? 'checked' : ''} onchange="toggleYearlyGoal(${idx}, this.checked)">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm sm:text-base font-bold ${goal.done ? 'text-[#2dd4bf]' : 'text-white'}">${escapeHtml(goal.title)}</p>
+                            <span class="text-[11px] font-medium ${goal.done ? 'text-[#ff4d94]' : 'text-slate-400'}">${goal.done ? 'Saavutettu! ✨' : 'Tavoite käynnissä'}</span>
+                        </div>
+                    </label>
+                    <textarea rows="2" placeholder="Kirjaa välietappeja tai ajatuksia..." onchange="updateYearlyNote(${idx}, this.value)"
+                        class="glass-input w-full px-3 py-2 text-xs placeholder-slate-500">${escapeHtml(goal.note)}</textarea>
+                </div>
+            `).join('');
+        }
+        function toggleYearlyGoal(idx, checked) {
+            appData.yearlyGoals[idx].done = checked;
+            saveData(true);
+            renderYearlyGoals();
+        }
+        function updateYearlyNote(idx, val) {
+            appData.yearlyGoals[idx].note = val;
+            saveData(true);
+        }
+
+        function renderWorkouts() {
+            const container = document.getElementById('workouts-list');
+            container.innerHTML = appData.workouts.map((w, idx) => `
+                <div class="glass-card p-4 space-y-2.5 ${idx === TODAY_IDX ? 'border-[#ff4d94]/45' : ''}">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="flex items-center gap-2.5 cursor-pointer">
+                            <input type="checkbox" class="custom-checkbox" ${w.done ? 'checked' : ''} onchange="updateWorkout(${idx}, 'done', this.checked)">
+                            <span class="text-sm font-bold ${w.done ? 'text-[#2dd4bf] line-through opacity-80' : 'text-white'}">${w.day}</span>
+                            ${idx === TODAY_IDX ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#ff4d94]/20 text-[#ff4d94]">Tänään</span>' : ''}
+                        </label>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                        <input type="text" value="${escapeHtml(w.plan)}" placeholder="Liikuntasuunnitelma..."
+                            onchange="updateWorkout(${idx}, 'plan', this.value)"
+                            class="glass-input sm:col-span-6 px-3 py-2 text-xs sm:text-sm">
+                        <div class="grid grid-cols-2 sm:col-span-6 gap-2">
+                            <input type="number" step="0.1" min="0" value="${w.km}" placeholder="km"
+                                onchange="updateWorkout(${idx}, 'km', this.value)"
+                                class="glass-input px-3 py-2 text-xs sm:text-sm text-center" title="Kilometrit">
+                            <input type="number" step="1" min="0" value="${w.min}" placeholder="min"
+                                onchange="updateWorkout(${idx}, 'min', this.value)"
+                                class="glass-input px-3 py-2 text-xs sm:text-sm text-center" title="Aika (min)">
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        function updateWorkout(idx, field, val) {
+            appData.workouts[idx][field] = (field === 'km' || field === 'min') ? (parseFloat(val) || 0) : val;
+            saveData(true);
+            if (field === 'done') renderWorkouts();
+        }
+
+        function renderWeight() {
+            const dateInput = document.getElementById('weight-date-input');
+            if (!dateInput.value) {
+                dateInput.value = new Date().toISOString().split('T')[0];
+            }
+            const container = document.getElementById('weight-history-list');
+            const sorted = [...appData.weights].sort((a, b) => b.date.localeCompare(a.date));
+            if (sorted.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-400">Ei vielä painomerkintöjä.</p>';
+                return;
+            }
+            const firstWeight = [...appData.weights].sort((a, b) => a.date.localeCompare(b.date))[0].weight;
+            container.innerHTML = sorted.map(item => {
+                const diff = item.weight - firstWeight;
+                const sign = diff > 0 ? '+' : '';
+                return `
+                    <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/5">
+                        <span class="text-xs text-slate-300">${item.date}</span>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm font-bold text-white">${item.weight.toFixed(1)} kg</span>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${diff <= 0 ? 'bg-[#2dd4bf]/15 text-[#2dd4bf]' : 'bg-[#ff4d94]/15 text-[#ff4d94]'}">${sign}${diff.toFixed(1)}</span>
+                            <button onclick="deleteWeightEntry('${item.date}')" class="text-slate-500 hover:text-[#ff4d94] transition" title="Poista">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+        function addWeightEntry() {
+            const date = document.getElementById('weight-date-input').value;
+            const weight = parseFloat(document.getElementById('weight-val-input').value);
+            if (!date || isNaN(weight)) return;
+            const existingIdx = appData.weights.findIndex(w => w.date === date);
+            if (existingIdx >= 0) {
+                appData.weights[existingIdx].weight = weight;
+            } else {
+                appData.weights.push({ date, weight });
+            }
+            document.getElementById('weight-val-input').value = '';
+            saveData(true);
+            renderWeight();
+        }
+        function deleteWeightEntry(date) {
+            appData.weights = appData.weights.filter(w => w.date !== date);
+            saveData(true);
+            renderWeight();
+        }
+
+        function renderMeals() {
+            const container = document.getElementById('meals-list');
+            container.innerHTML = appData.meals.map((m, idx) => `
+                <div class="glass-card p-4 flex flex-col sm:flex-row sm:items-center gap-2.5 ${idx === TODAY_IDX ? 'border-[#ff4d94]/45' : ''}">
+                    <div class="sm:w-32 flex items-center gap-2">
+                        <span class="text-sm font-bold text-white">${m.day}</span>
+                        ${idx === TODAY_IDX ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#ff4d94]/20 text-[#ff4d94]">Tänään</span>' : ''}
+                    </div>
+                    <input type="text" value="${escapeHtml(m.meal)}" placeholder="Mitä tänään syödään?"
+                        onchange="updateMeal(${idx}, this.value)"
+                        class="glass-input flex-1 px-3 py-2 text-sm">
+                </div>
+            `).join('');
+        }
+        function updateMeal(idx, val) {
+            appData.meals[idx].meal = val;
+            saveData(true);
+        }
+
+        function renderReading() {
+            const list = document.getElementById('books-log-list');
+            if (appData.books.log.length === 0) {
+                list.innerHTML = '<li class="text-xs text-slate-400">Ei vielä lisättyjä kirjoja.</li>';
+                return;
+            }
+            list.innerHTML = appData.books.log.map((b, idx) => `
+                <li class="px-3.5 py-3 rounded-xl bg-white/5 border border-white/5 space-y-2 text-sm">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full flex-shrink-0 ${b.type === 'audio' ? 'bg-[#ff4d94]/20 text-[#ff4d94]' : 'bg-[#2dd4bf]/20 text-[#2dd4bf]'}">
+                                ${b.type === 'audio' ? 'Ääni' : 'Fyysinen'}
+                            </span>
+                            <span class="truncate text-slate-200 font-medium">${escapeHtml(b.title)}</span>
+                        </div>
+                        <button onclick="deleteBookLog(${idx})" class="text-slate-500 hover:text-[#ff4d94] transition ml-2">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <input type="text" value="${escapeHtml(b.note || '')}" placeholder="Lisätietoja / lukuhaaste-kohdat..."
+                        onchange="updateBookNote(${idx}, this.value)"
+                        class="glass-input w-full px-3 py-1.5 text-xs placeholder-slate-500">
+                </li>
+            `).join('');
+            lucide.createIcons();
+        }
+        function changeBookCount(type, delta) {
+            appData.books[type] = Math.max(0, (appData.books[type] || 0) + delta);
+            saveData(true);
+        }
+        function addBookLog() {
+            const title = document.getElementById('book-title-input').value.trim();
+            const type = document.getElementById('book-type-input').value;
+            const note = document.getElementById('book-note-input').value.trim();
+            if (!title) return;
+            appData.books.log.unshift({ title, type, note });
+            document.getElementById('book-title-input').value = '';
+            document.getElementById('book-note-input').value = '';
+            saveData(true);
+            renderReading();
+        }
+        function updateBookNote(idx, val) {
+            appData.books.log[idx].note = val;
+            saveData(true);
+        }
+        function deleteBookLog(idx) {
+            appData.books.log.splice(idx, 1);
+            saveData(true);
+            renderReading();
+        }
+
+        function renderStudies() {
+            const container = document.getElementById('study-list');
+            const badgeMap = {
+                high: { label: 'Kiireellinen', cls: 'bg-[#ff4d94]/20 text-[#ff4d94] border-[#ff4d94]/35' },
+                normal: { label: 'Normaali', cls: 'bg-[#2dd4bf]/15 text-[#2dd4bf] border-[#2dd4bf]/30' },
+                low: { label: 'Matala', cls: 'bg-white/10 text-slate-300 border-white/15' }
+            };
+            const sorted = [...appData.studies].sort((a, b) => {
+                if (a.done !== b.done) return a.done ? 1 : -1;
+                const rank = { high: 0, normal: 1, low: 2 };
+                return rank[a.priority] - rank[b.priority];
+            });
+            container.innerHTML = sorted.map(task => {
+                const b = badgeMap[task.priority] || badgeMap.normal;
+                return `
+                    <div class="glass-card px-4 py-3.5 flex items-center justify-between gap-3 ${task.done ? 'opacity-60' : ''}">
+                        <label class="flex items-center gap-3 flex-1 min-w-0 cursor-pointer">
+                            <input type="checkbox" class="custom-checkbox" ${task.done ? 'checked' : ''} onchange="toggleStudyTask(${task.id}, this.checked)">
+                            <span class="text-sm truncate ${task.done ? 'line-through text-slate-400' : 'text-white'}">${escapeHtml(task.text)}</span>
+                        </label>
+                        <div class="flex items-center gap-2 flex-shrink-0">
+                            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${b.cls}">${b.label}</span>
+                            <button onclick="deleteStudyTask(${task.id})" class="text-slate-500 hover:text-[#ff4d94] transition">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+        function addStudyTask() {
+            const text = document.getElementById('study-text-input').value.trim();
+            const priority = document.getElementById('study-priority-input').value;
+            if (!text) return;
+            appData.studies.unshift({ id: Date.now(), text, priority, done: false });
+            document.getElementById('study-text-input').value = '';
+            saveData(true);
+            renderStudies();
+        }
+        function toggleStudyTask(id, checked) {
+            const t = appData.studies.find(s => s.id === id);
+            if (t) t.done = checked;
+            saveData(true);
+            renderStudies();
+        }
+        function deleteStudyTask(id) {
+            appData.studies = appData.studies.filter(s => s.id !== id);
+            saveData(true);
+            renderStudies();
+        }
+
+        function renderForty() {
+            const container = document.getElementById('forty-list');
+            container.innerHTML = appData.forty.map((item, idx) => `
+                <label class="glass-card px-3.5 py-3 flex items-start gap-3 cursor-pointer transition-all ${item.done ? 'border-[#2dd4bf]/45 bg-[#2dd4bf]/5' : 'hover:border-white/20'}">
+                    <input type="checkbox" class="custom-checkbox mt-0.5" ${item.done ? 'checked' : ''} onchange="toggleForty(${idx}, this.checked)">
+                    <span class="text-xs sm:text-sm leading-snug ${item.done ? 'line-through text-slate-400' : 'text-slate-100'}">
+                        <span class="font-bold text-[#ff4d94] mr-1">${idx + 1}.</span>${escapeHtml(item.text)}
+                    </span>
+                </label>
+            `).join('');
+        }
+        function toggleForty(idx, checked) {
+            appData.forty[idx].done = checked;
+            saveData(true);
+            renderForty();
+        }
+
+        function renderAll() {
+            renderYearlyGoals();
+            renderWorkouts();
+            renderWeight();
+            renderMeals();
+            renderReading();
+            renderStudies();
+            renderForty();
+            updateSummary();
+            lucide.createIcons();
+        }
+
+        function initApp() {
+            document.getElementById('today-badge').textContent = DAYS[TODAY_IDX];
+            renderAll();
+        }
+
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
